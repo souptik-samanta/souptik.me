@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Newsreader, JetBrains_Mono } from 'next/font/google';
+import { Bagel_Fat_One, Atkinson_Hyperlegible_Next } from 'next/font/google';
 import './globals.css';
 
-const serif = Newsreader({ subsets: ['latin'], variable: '--font-newsreader', style: ['normal', 'italic'] });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains' });
+const display = Bagel_Fat_One({ weight: '400', subsets: ['latin'], variable: '--font-bagel' });
+const sans = Atkinson_Hyperlegible_Next({ subsets: ['latin'], variable: '--font-atkinson' });
 
 const desc =
   'Souptik Samanta, 17, maker and developer from Kolkata, India. Custom PCBs, a from-scratch 3D printer, STM32/ESP32 firmware and AI projects.';
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#ece6d6' };
+export const viewport: Viewport = { themeColor: '#f2f5f8' };
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -51,7 +51,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}

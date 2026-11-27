@@ -1,14 +1,23 @@
 @import "tailwindcss";
 
+/*
+  Look: a breadboard on a workbench. Hack Club colours for stickers and
+  jumper wires, chunky Bagel Fat One for headings, Atkinson Hyperlegible
+  Next for reading.
+*/
 @theme inline {
-  --color-paper: #ece6d6;
-  --color-paper-dark: #ddd5c0;
-  --color-ink: #1a1915;
-  --color-mute: #6b665a;
-  --color-mask: #0e5a3c;
-  --color-rust: #b8420f;
-  --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-board: #f2f5f8;
+  --color-hole: #cbd5e0;
+  --color-ink: #1f2d3d;
+  --color-slate: #3c4858;
+  --color-muted: #5d6c7e;
+  --color-red: #ec3750;
+  --color-orange: #ff8c37;
+  --color-yellow: #f1c40f;
+  --color-green: #33d6a6;
+  --color-blue: #338eda;
+  --font-display: var(--font-bagel), 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 html {
@@ -16,24 +25,90 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background-color: var(--color-board);
+  background-image: radial-gradient(var(--color-hole) 1.6px, transparent 1.9px);
+  background-size: 22px 22px;
   color: var(--color-ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 ::selection {
-  background: var(--color-mask);
-  color: var(--color-paper);
+  background: var(--color-yellow);
+  color: var(--color-ink);
 }
 
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Links: a thick marker underline that fills in on hover. */
 a.u {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-red);
+  text-decoration-thickness: 3px;
   text-underline-offset: 4px;
+  transition: background-size 120ms ease;
+  background: linear-gradient(var(--color-yellow), var(--color-yellow)) 0 88% / 0 40% no-repeat;
 }
 a.u:hover {
-  color: var(--color-mask);
-  text-decoration-thickness: 2px;
+  background-size: 100% 40%;
+}
+
+/* In the components layer so Tailwind utilities (bg-*, absolute, rotate-*) can override them. */
+@layer components {
+  /* Die-cut sticker: white edge, thin outline, a real shadow under it. */
+  .sticker {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1.5px rgb(31 45 61 / 0.18),
+      0 12px 20px -12px rgb(31 45 61 / 0.45);
+  }
+
+  /* A photo printed with a white border and taped down. */
+  .taped {
+    position: relative;
+    background: #fff;
+    padding: 8px 8px 10px;
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px rgb(31 45 61 / 0.12),
+      0 14px 22px -14px rgb(31 45 61 / 0.55);
+  }
+  .taped::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 84px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgb(241 196 15 / 0.55);
+    border-left: 2px dashed rgb(255 255 255 / 0.6);
+    border-right: 2px dashed rgb(255 255 255 / 0.6);
+  }
+
+  /* Big headings set like a vinyl sticker: thick white outline behind the letters. */
+  .die-cut {
+    font-family: var(--font-display);
+    -webkit-text-stroke: 0.14em #fff;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 6px 6px rgb(31 45 61 / 0.25));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

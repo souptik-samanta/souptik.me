@@ -211,6 +211,8 @@ export interface Event {
   slug?: string;
   summary?: string;
   previewCount?: number;
+  // Photos (by src) for the fanned stack on the home page.
+  stack?: string[];
 }
 
 // Who ran Haven Kolkata with me. Edit this list to change the names everywhere they appear.
@@ -226,6 +228,7 @@ export const events: Event[] = [
     summary:
       'The first Haven Kolkata, a Hack Club game jam for 13–18 year olds. 46 people learned Godot, GitHub and itch.io in the morning, built a game in the afternoon and voted on the winners at the end.',
     previewCount: 2,
+    stack: ['/img/haven-workshop.jpg', '/img/haven-souptik2.jpg', '/img/haven-selfie-big.jpg'],
     kind: 'Hack Club game jam',
     where: 'Kolkata, India',
     date: '15 Nov 2026',

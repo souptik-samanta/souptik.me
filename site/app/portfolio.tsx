@@ -2,28 +2,43 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { categories, events, featured, projects, skillGroups, testimonials, type Project } from './data';
+import SiteHeader from './site-header';
+import { categories, events, featured, projects, skillGroups, testimonials, type Category, type Project } from './data';
 
-const mono = 'font-mono text-[13px] tracking-tight';
+// Each category gets one Hack Club colour, used for its tag and filter button.
+const catColor: Record<Category, string> = {
+  PCB: 'bg-green text-ink',
+  '3D / Mechanical': 'bg-orange text-ink',
+  Firmware: 'bg-blue text-white',
+  Software: 'bg-yellow text-ink',
+  AI: 'bg-red text-white',
+};
 
-function Rule({ label }: { label: string }) {
-  return (
-    <div className="mb-8 mt-24 flex items-center gap-4 border-t-2 border-ink pt-3">
-      <h2 className={`${mono} uppercase tracking-[0.18em]`}>{label}</h2>
-    </div>
-  );
+// Small, fixed tilts so stickers look stuck on by hand (not random per render).
+const tilt = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2'];
+
+function Tag({ children, className = 'bg-ink text-white' }: { children: React.ReactNode; className?: string }) {
+  return <span className={`inline-block rounded-md px-2 py-0.5 text-[14px] font-semibold leading-6 ${className}`}>{children}</span>;
 }
 
 function Links({ p }: { p: Project }) {
   return (
-    <span className={`${mono} flex flex-wrap gap-x-5 gap-y-1`}>
-      <a className="u" href={p.repo} target="_blank" rel="noreferrer">source</a>
+    <span className="flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+      <a className="u" href={p.repo} target="_blank" rel="noreferrer">Source on GitHub</a>
       {p.link && (
         <a className="u" href={p.link.href} target="_blank" rel="noreferrer">
-          {p.link.label.toLowerCase()}
+          {p.link.label}
         </a>
       )}
     </span>
+  );
+}
+
+function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="die-cut mb-10 mt-28 text-5xl leading-none text-ink sm:text-6xl">
+      {children}
+    </h2>
   );
 }
 
@@ -37,247 +52,242 @@ const Portfolio = ({ liveStars, repoCount }: { liveStars: Record<string, number>
   const shown = (filter === 'All' ? projects : projects.filter((p) => p.category === filter)).map(withStars);
 
   return (
-    <div className="mx-auto max-w-4xl px-6 pb-10 pt-8 sm:px-10">
-      <header className={`${mono} flex items-center justify-between`}>
-        <a href="#top" className="font-bold">souptik.me</a>
-        <nav aria-label="Sections" className="flex gap-5">
-          <a className="u" href="#made">things i made</a>
-          <a className="u" href="#events">events</a>
-          <a className="u" href="#about">about</a>
-          <a className="u" href="#contact">contact</a>
-        </nav>
-      </header>
+    <div className="mx-auto max-w-5xl px-5 pb-12 pt-7 sm:px-10">
+      <SiteHeader home />
 
       <main>
-        <section id="top" className="pb-6 pt-24 sm:pt-32">
-          <p className={`${mono} mb-5 text-mute`}>Kolkata, India &middot; 17 &middot; rev. {new Date().getFullYear()}</p>
-          <h1 className="text-6xl font-medium leading-[0.95] tracking-tight sm:text-8xl">
+        <section id="top" className="relative pb-4 pt-20 sm:pt-28">
+          <h1 className="die-cut text-[clamp(3.6rem,13vw,9.5rem)] leading-[0.86] text-ink">
             Souptik
             <br />
-            Samanta<span className="text-rust">.</span>
+            Samanta
           </h1>
-          <p className="mt-10 max-w-2xl text-2xl leading-snug sm:text-[28px]">
-            I design circuit boards, build 3D printers and write the firmware that runs on them. I started with HTML
-            at eleven and haven&rsquo;t stopped making things since.
+
+          {/* Facts as round stickers slapped next to the name. */}
+          <ul className="mt-8 flex flex-wrap gap-3 sm:absolute sm:right-0 sm:top-28 sm:mt-0 sm:w-56 sm:flex-col sm:items-end">
+            <li className="-rotate-6 rounded-full bg-red px-5 py-2 font-display text-xl text-white shadow-md">17 years old</li>
+            <li className="rotate-3 rounded-full bg-yellow px-5 py-2 font-display text-xl text-ink shadow-md">Kolkata, India</li>
+            <li className="-rotate-2 rounded-full bg-blue px-5 py-2 font-display text-xl text-white shadow-md">Hack Clubber</li>
+          </ul>
+
+          <p className="mt-10 max-w-[34ch] text-[26px] font-medium leading-snug sm:text-[30px]">
+            I design circuit boards, build 3D printers and write the firmware that runs on them.
           </p>
-          <p className={`${mono} mt-8 flex flex-wrap gap-x-6 gap-y-2`}>
-            <a className="u" href="https://github.com/souptik-samanta">github</a>
-            <a className="u" href="https://www.instagram.com/souptik.me">instagram</a>
-            <a className="u" href="mailto:me@souptik.me">me@souptik.me</a>
+          <p className="mt-4 max-w-[60ch] text-muted">
+            Started with HTML at eleven. These days most things I make end up on a soldering station.
+          </p>
+          <p className="mt-8 flex flex-wrap gap-3 font-semibold">
+            <a className="sticker -rotate-1 px-4 py-2 hover:bg-yellow" href="https://github.com/souptik-samanta">GitHub</a>
+            <a className="sticker rotate-1 px-4 py-2 hover:bg-yellow" href="https://www.instagram.com/souptik.me">Instagram</a>
+            <a className="sticker -rotate-1 px-4 py-2 hover:bg-yellow" href="mailto:me@souptik.me">me@souptik.me</a>
           </p>
         </section>
 
-        <section id="made">
-          <Rule label="Things I made" />
+        <section aria-labelledby="made">
+          <SectionTitle id="made">Things I made</SectionTitle>
 
-          <ol>
+          <div className="space-y-20">
             {featured.map(withStars).map((p, i) => (
-              <li key={p.title} className="grid gap-x-8 gap-y-2 border-b border-ink/25 py-8 sm:grid-cols-[4.5rem_1fr]">
-                <span className={`${mono} pt-2 text-rust`}>U{i + 1}</span>
-                <div>
-                  <h3 className="text-4xl font-medium leading-none tracking-tight">{p.title}</h3>
-                  <p className={`${mono} mt-3 text-mute`}>
-                    {p.tech.join(' / ')} &middot; {p.year}
-                    {p.stars ? ` · ${p.stars} stars` : ''}
-                  </p>
-                  <p className="mt-4 max-w-2xl">{p.desc}</p>
-                  <div className="mt-4">
-                    <Links p={p} />
-                  </div>
-                  {p.img && (
-                    <figure className="mt-6 max-w-xl">
+              <article key={p.title} className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+                <div className={`${i % 2 ? 'md:order-2' : ''}`}>
+                  {p.img ? (
+                    <figure className={`taped ${tilt[i % tilt.length]}`}>
                       <Image
                         src={p.img.src}
                         alt={p.img.alt}
                         width={p.img.w}
                         height={p.img.h}
-                        sizes="(min-width: 768px) 576px, 100vw"
-                        className="w-full border-2 border-ink bg-white"
+                        sizes="(min-width: 768px) 460px, 100vw"
+                        className="w-full rounded-sm"
                       />
-                      <figcaption className={`${mono} mt-2 text-mute`}>Fig. {i + 1} &mdash; {p.img.caption}</figcaption>
+                      <figcaption className="px-1 pt-2 text-[15px] text-muted">{p.img.caption}</figcaption>
                     </figure>
+                  ) : (
+                    <div className={`sticker ${tilt[i % tilt.length]} grid aspect-[4/3] place-items-center bg-orange p-8 text-center`}>
+                      <p className="font-display text-4xl leading-tight text-ink">
+                        310 × 310 × 380 mm
+                        <span className="mt-2 block font-sans text-lg font-semibold">of build volume, designed from scratch</span>
+                      </p>
+                    </div>
                   )}
                 </div>
-              </li>
+                <div>
+                  <h3 className="font-display text-4xl leading-none sm:text-5xl">{p.title}</h3>
+                  <p className="mt-4 flex flex-wrap gap-2">
+                    <Tag className={catColor[p.category]}>{p.category}</Tag>
+                    {p.tech.map((t) => (
+                      <Tag key={t}>{t}</Tag>
+                    ))}
+                  </p>
+                  <p className="mt-4 max-w-[60ch]">{p.desc}</p>
+                  <p className="mt-3 text-[16px] text-muted">
+                    Built in {p.year}
+                    {p.stars ? `, ${p.stars} stars on GitHub` : ''}
+                  </p>
+                  <div className="mt-4">
+                    <Links p={p} />
+                  </div>
+                </div>
+              </article>
             ))}
-          </ol>
+          </div>
 
-          <div className="mb-4 mt-14 flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="text-2xl font-medium">Smaller things</h3>
-            <div role="group" aria-label="Filter by category" className={`${mono} flex flex-wrap gap-x-4 gap-y-1`}>
-              {categories.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-pressed={filter === c}
-                  onClick={() => setFilter(c)}
-                  className={filter === c ? 'font-bold underline decoration-2 underline-offset-4' : 'text-mute hover:text-ink'}
-                >
-                  {c.toLowerCase()}
-                </button>
-              ))}
+          <div className="mb-6 mt-24 flex flex-wrap items-end justify-between gap-4">
+            <h3 className="font-display text-3xl">Smaller things</h3>
+            <div role="group" aria-label="Filter projects by type" className="flex flex-wrap gap-2">
+              {categories.map((c) => {
+                const on = filter === c;
+                const colour = c === 'All' ? 'bg-ink text-white' : catColor[c];
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setFilter(c)}
+                    className={`rounded-full border-2 border-ink px-3 py-1 text-[15px] font-semibold transition-transform ${
+                      on ? `${colour} -rotate-2` : 'bg-white text-ink hover:-rotate-1'
+                    }`}
+                  >
+                    {c}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <ul className="border-t border-ink/25">
+          <ul className="gap-5 sm:columns-2">
             {shown.map((p) => (
-              <li
-                key={p.title}
-                className={`grid gap-x-6 gap-y-2 border-b border-ink/25 py-4 ${
-                  p.img ? 'sm:grid-cols-[9rem_1fr_auto]' : 'sm:grid-cols-[1fr_auto]'
-                }`}
-              >
+              <li key={p.title} className="sticker mb-5 flex break-inside-avoid flex-col overflow-hidden">
                 {p.img && (
                   <Image
                     src={p.img.src}
                     alt={p.img.alt}
                     width={p.img.w}
                     height={p.img.h}
-                    sizes="144px"
-                    className="h-24 w-full border border-ink object-cover sm:w-36"
+                    sizes="(min-width: 640px) 440px, 100vw"
+                    className="h-40 w-full object-cover"
                   />
                 )}
-                <div>
-                  <div className="flex flex-wrap items-baseline gap-x-3">
-                    <span className="text-xl font-medium">{p.title}</span>
-                    <span className={`${mono} text-mute`}>{p.tech.join(', ')}</span>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h4 className="font-display text-2xl leading-tight">{p.title}</h4>
+                    <Tag className={`${catColor[p.category]} shrink-0`}>{p.category}</Tag>
                   </div>
-                  <p className="text-base text-ink/80">{p.desc}</p>
-                </div>
-                <div className={`${mono} flex items-start gap-5 sm:flex-col sm:items-end sm:gap-1`}>
-                  <span className="text-mute">{p.year}</span>
-                  <Links p={p} />
+                  <p className="mt-2 text-[16px]">{p.desc}</p>
+                  <p className="mt-2 text-[15px] text-muted">
+                    {p.tech.join(', ')}. {p.year}.
+                  </p>
+                  <div className="pt-3 text-[16px]">
+                    <Links p={p} />
+                  </div>
                 </div>
               </li>
             ))}
           </ul>
-          <p className={`${mono} mt-6`}>
-            Plus {repoCount ? `${repoCount}+` : 'a lot of'} repos of half-finished experiments on{' '}
-            <a className="u" href="https://github.com/souptik-samanta?tab=repositories">github</a>.
+          <p className="mt-8">
+            Plus {repoCount ? `${repoCount}+` : 'a lot of'} repos of half-finished experiments{' '}
+            <a className="u font-semibold" href="https://github.com/souptik-samanta?tab=repositories">on GitHub</a>.
           </p>
         </section>
 
-        <section id="events">
-          <Rule label="Events I've hosted" />
-          <ol>
-            {events.map((e, i) => (
-              <li key={e.title} className="grid gap-x-8 gap-y-2 border-b border-ink/25 py-8 sm:grid-cols-[4.5rem_1fr]">
-                <span className={`${mono} pt-2 text-rust`}>E{i + 1}</span>
+        <section aria-labelledby="events">
+          <SectionTitle id="events">Events I ran</SectionTitle>
+          <div className="space-y-16">
+            {events.map((e) => (
+              <article key={e.title} className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
                 <div>
-                  <h3 className="text-4xl font-medium leading-none tracking-tight">{e.title}</h3>
-                  <p className={`${mono} mt-3 text-mute`}>
-                    {e.kind} &middot; {e.where} &middot; {e.date}
-                  </p>
-                  <p className={`${mono} mt-1 text-mute`}>
-                    {e.role}, with {e.with}
+                  <h3 className="font-display text-4xl leading-none sm:text-5xl">{e.title}</h3>
+                  <p className="mt-3 text-muted">
+                    {e.kind}, {e.where}, {e.date}.
+                    <br />
+                    {e.role}, with {e.with}.
                   </p>
                   {e.slug ? (
                     <>
-                      <p className="mt-4 max-w-2xl">{e.summary}</p>
-                      <div className="mt-6 grid max-w-2xl items-start gap-6 sm:grid-cols-2">
-                        {e.img.slice(0, e.previewCount ?? 2).map((im) => (
-                          <a key={im.src} href={`/events/${e.slug}`}>
-                            <Image
-                              src={im.src}
-                              alt={im.alt}
-                              width={im.w}
-                              height={im.h}
-                              sizes="(min-width: 768px) 320px, 100vw"
-                              className="w-full border-2 border-ink bg-white"
-                            />
-                          </a>
-                        ))}
-                      </div>
-                      <p className={`${mono} mt-4`}>
-                        <a className="u" href={`/events/${e.slug}`}>
-                          schedule, full story &amp; all {e.img.length} photos &rarr;
-                        </a>
-                      </p>
+                      <p className="mt-4 max-w-[60ch]">{e.summary}</p>
+                      <a
+                        className="sticker mt-6 inline-block -rotate-1 bg-yellow px-5 py-3 font-display text-xl hover:rotate-0"
+                        href={`/events/${e.slug}`}
+                      >
+                        See the whole day ({e.img.length} photos)
+                      </a>
                     </>
                   ) : (
                     <>
-                    <div className="mt-4 max-w-2xl space-y-4">
-                      {e.desc.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                    </div>
-                    {e.schedule && (
-                      <dl className="mt-6 max-w-2xl border-t border-ink/25">
-                        {e.schedule.map((row) => (
-                          <div key={row.time} className="grid gap-1 border-b border-ink/25 py-2 sm:grid-cols-[8rem_1fr]">
-                            <dt className={`${mono} text-mute`}>{row.time}</dt>
-                            <dd>{row.what}</dd>
-                          </div>
+                      <div className="mt-4 max-w-[60ch] space-y-4">
+                        {e.desc.map((d) => (
+                          <p key={d}>{d}</p>
                         ))}
-                      </dl>
-                    )}
-                    {e.link && (
-                      <p className={`${mono} mt-4`}>
-                        <a className="u" href={e.link.href} target="_blank" rel="noreferrer">{e.link.label.toLowerCase()}</a>
-                      </p>
-                    )}
-                    {e.img.length > 0 && <div className="mt-6 grid max-w-2xl items-start gap-6 sm:grid-cols-2">
-                      {e.img.map((im, j) => (
-                        <figure key={im.src}>
-                          <Image
-                            src={im.src}
-                            alt={im.alt}
-                            width={im.w}
-                            height={im.h}
-                            sizes="(min-width: 768px) 320px, 100vw"
-                            className="w-full border-2 border-ink bg-white"
-                          />
-                          <figcaption className={`${mono} mt-2 text-mute`}>Fig. {j + 1} &mdash; {im.caption}</figcaption>
-                        </figure>
-                      ))}
-                    </div>}
+                      </div>
+                      {e.link && (
+                        <p className="mt-4 font-semibold">
+                          <a className="u" href={e.link.href} target="_blank" rel="noreferrer">{e.link.label}</a>
+                        </p>
+                      )}
                     </>
                   )}
                 </div>
-              </li>
+
+                {e.slug && e.img.length > 0 && (
+                  // A small fanned stack of photos that leads to the event page.
+                  <a href={`/events/${e.slug}`} className="relative block h-[300px] sm:h-[360px]" aria-label={`Photos from ${e.title}`}>
+                    {(e.stack ? e.stack.map((src) => e.img.find((im) => im.src === src)!).filter(Boolean) : e.img.slice(0, 3)).map((im, k) => (
+                      <span
+                        key={im.src}
+                        className={`taped absolute w-[62%] ${
+                          ['left-0 top-8 -rotate-6', 'left-[19%] top-0 rotate-2', 'right-0 top-16 rotate-6'][k]
+                        }`}
+                      >
+                        <Image src={im.src} alt={im.alt} width={im.w} height={im.h} sizes="320px" className="w-full rounded-sm" />
+                      </span>
+                    ))}
+                  </a>
+                )}
+              </article>
             ))}
-          </ol>
+          </div>
         </section>
 
-        <section id="about">
-          <Rule label="About" />
-          <div className="max-w-2xl space-y-5">
-            <p>
-              I&rsquo;m 17 and live in Kolkata. Six years ago I made my first web page; now most of what I make ends up
-              on a soldering station. The 3D printer on this page, Chaos Compiler, I designed myself and it still
-              surprises me that it prints.
-            </p>
-            <p>
-              A lot of my projects come through{' '}
-              <a className="u" href="https://hackclub.com">Hack Club</a>, where I&rsquo;ve built for Infill, OnBoard and
-              Blueprint, and where I review other teenagers&rsquo; projects as a volunteer.
-            </p>
-            <p>
-              Lately I&rsquo;m into small, low-power boards (STM32, LoRa) and low-level code. Next I want to get
-              properly into machine learning and security.
-            </p>
-            <p className="border-l-2 border-rust pl-5 italic">
-              &ldquo;A good world is where learning is available to all, no matter what their age, gender, creed or
-              race is.&rdquo;
-            </p>
+        <section aria-labelledby="about">
+          <SectionTitle id="about">About me</SectionTitle>
+          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
+            <div className="max-w-[62ch] space-y-5">
+              <p>
+                I&rsquo;m 17 and live in Kolkata. Six years ago I made my first web page; now most of what I make ends
+                up on a soldering station. I designed the 3D printer on this page, Chaos Compiler, myself, and it still
+                surprises me that it prints.
+              </p>
+              <p>
+                A lot of my projects come through{' '}
+                <a className="u font-semibold" href="https://hackclub.com">Hack Club</a>, where I&rsquo;ve built for
+                Infill, OnBoard and Blueprint, and where I review other teenagers&rsquo; projects as a volunteer.
+              </p>
+              <p>
+                Lately I&rsquo;m into small, low-power boards (STM32, LoRa) and low-level code. Next I want to get
+                properly into machine learning and security.
+              </p>
+            </div>
+            <blockquote className="h-fit rotate-2 bg-yellow p-6 font-display text-2xl leading-snug shadow-[0_14px_22px_-14px_rgb(31_45_61/0.55)]">
+              A good world is where learning is available to all, no matter what their age, gender, creed or race is.
+            </blockquote>
           </div>
 
-          <h3 className="mb-3 mt-14 text-2xl font-medium">What I use</h3>
-          <dl className="max-w-2xl border-t border-ink/25">
+          <h3 className="mb-4 mt-16 font-display text-3xl">What I use</h3>
+          <dl className="grid gap-5 sm:grid-cols-2">
             {skillGroups.map((g) => (
-              <div key={g.name} className="grid gap-1 border-b border-ink/25 py-3 sm:grid-cols-[8rem_1fr]">
-                <dt className={`${mono} text-mute`}>{g.name.toLowerCase()}</dt>
-                <dd>{g.items.join(', ')}</dd>
+              <div key={g.name} className="sticker p-5">
+                <dt className="font-display text-xl">{g.name}</dt>
+                <dd className="mt-1 text-[16px]">{g.items.join(', ')}</dd>
               </div>
             ))}
           </dl>
 
-          <h3 className="mb-3 mt-14 text-2xl font-medium">People say</h3>
-          <div className="grid gap-8 sm:grid-cols-2">
-            {testimonials.map((t) => (
-              <figure key={t.name}>
-                <blockquote className="italic">&ldquo;{t.text}&rdquo;</blockquote>
-                <figcaption className={`${mono} mt-2 text-mute`}>
+          <h3 className="mb-4 mt-16 font-display text-3xl">What people said</h3>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {testimonials.map((t, i) => (
+              <figure key={t.name} className={`sticker p-6 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
+                <blockquote className="text-[19px]">&ldquo;{t.text}&rdquo;</blockquote>
+                <figcaption className="mt-3 text-[16px] text-muted">
                   {t.name}, {t.role}
                 </figcaption>
               </figure>
@@ -285,18 +295,23 @@ const Portfolio = ({ liveStars, repoCount }: { liveStars: Record<string, number>
           </div>
         </section>
 
-        <section id="contact">
-          <Rule label="Contact" />
-          <p className="max-w-xl text-2xl leading-snug">
-            Want to talk about a board, a printer, or something you&rsquo;re building? Write to me at{' '}
-            <a className="u text-mask" href="mailto:me@souptik.me">me@souptik.me</a>.
+        <section aria-labelledby="contact">
+          <SectionTitle id="contact">Say hi</SectionTitle>
+          <p className="max-w-[40ch] text-[24px] leading-snug">
+            Want to talk about a board, a printer, or something you&rsquo;re building? Email me.
           </p>
+          <a
+            href="mailto:me@souptik.me"
+            className="sticker mt-6 inline-block rotate-1 bg-red px-6 py-4 font-display text-3xl text-white hover:-rotate-1 sm:text-4xl"
+          >
+            me@souptik.me
+          </a>
         </section>
       </main>
 
-      <footer className={`${mono} mt-24 flex flex-wrap justify-between gap-2 border-t border-ink/25 pt-4 text-mute`}>
+      <footer className="mt-28 flex flex-wrap justify-between gap-2 border-t-2 border-dashed border-hole pt-5 text-[15px] text-muted">
         <span>&copy; {new Date().getFullYear()} Souptik Samanta</span>
-        <span>Made in Kolkata. Soldered by hand.</span>
+        <span>Built and soldered in Kolkata</span>
       </footer>
     </div>
   );
