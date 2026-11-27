@@ -261,7 +261,7 @@ export const events: Event[] = [
       { src: '/img/haven-selfie.jpg', w: 1400, h: 788, alt: 'Eight participants crowded into a selfie, several giving a thumbs up', caption: 'Some of the crew' },
       { src: '/img/haven-group.jpg', w: 1400, h: 788, alt: 'A group selfie of smiling participants and organisers making peace signs', caption: 'One more for the road' },
       { src: '/img/haven-venue.jpg', w: 1400, h: 788, alt: 'The AD 91 building lit up with fairy lights at night', caption: 'AD 91 - The Art Cafe, our venue' },
-      { src: '/img/haven-souptik.jpg', w: 1195, h: 1200, alt: 'Souptik smiling slightly into the camera, wearing glasses and a blue patterned polo, in front of an orange and blue wall', caption: 'Between sessions at the venue' },
+      { src: '/img/haven-soup.jpg', w: 1280, h: 963, alt: 'Souptik in a blue floral shirt holding Soup, the round plush mascot of Hack Club Fallout, up to his face', caption: 'Soup with Soup (Soup is the mascot of Hack Club’s Fallout event)' },
     ],
     link: { label: 'haven.hackclub.com/kolkata', href: 'https://haven.hackclub.com/kolkata' },
   },
