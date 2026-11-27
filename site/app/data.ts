@@ -203,7 +203,8 @@ export interface Event {
   role: string;
   desc: string[];
   with: string;
-  img: { src: string; w: number; h: number; alt: string; caption: string }[];
+  // captionLink turns one phrase of the caption into a link.
+  img: { src: string; w: number; h: number; alt: string; caption: string; captionLink?: { text: string; href: string } }[];
   link?: { label: string; href: string };
   schedule?: { time: string; what: string }[];
   // Events with a slug get their own page at /events/<slug>; the home page shows only the summary and a few photos.
@@ -263,7 +264,7 @@ export const events: Event[] = [
       { src: '/img/haven-selfie-big.jpg', w: 1400, h: 788, alt: 'A big group selfie of smiling participants and organisers making peace signs and thumbs up', caption: 'End-of-day group selfie' },
       { src: '/img/haven-group.jpg', w: 1400, h: 788, alt: 'A group selfie of smiling participants and organisers making peace signs', caption: 'One more for the road' },
       { src: '/img/haven-venue.jpg', w: 1400, h: 788, alt: 'The AD 91 building lit up with fairy lights at night', caption: 'AD 91 - The Art Cafe, our venue' },
-      { src: '/img/haven-soup.jpg', w: 1280, h: 963, alt: 'Souptik in a blue floral shirt holding Soup, the round plush mascot of Hack Club Fallout, up to his face', caption: 'Soup with Soup (Soup is the mascot of Hack Club’s Fallout event)' },
+      { src: '/img/haven-soup.jpg', w: 1280, h: 963, alt: 'Souptik in a blue floral shirt holding Soup, the round plush mascot of Hack Club Fallout, up to his face', caption: 'Soup with Soup (Soup is the mascot of Hack Club’s Fallout event)', captionLink: { text: 'Hack Club’s Fallout', href: 'https://fallout.hackclub.com/' } },
     ],
     link: { label: 'haven.hackclub.com/kolkata', href: 'https://haven.hackclub.com/kolkata' },
   },

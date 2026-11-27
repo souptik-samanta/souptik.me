@@ -28,6 +28,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+function Caption({ im }: { im: { caption: string; captionLink?: { text: string; href: string } } }) {
+  const l = im.captionLink;
+  if (!l || !im.caption.includes(l.text)) return <>{im.caption}</>;
+  const [before, after] = im.caption.split(l.text);
+  return (
+    <>
+      {before}
+      <a className="u" href={l.href} target="_blank" rel="noreferrer">{l.text}</a>
+      {after}
+    </>
+  );
+}
+
 export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const e = withPage.find((x) => x.slug === slug);
@@ -90,7 +103,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                     sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
                     className="w-full border-2 border-ink bg-white"
                   />
-                  <figcaption className={`${mono} mt-2 text-mute`}>Fig. {j + 1} &mdash; {im.caption}</figcaption>
+                  <figcaption className={`${mono} mt-2 text-mute`}>Fig. {j + 1} &mdash; <Caption im={im} /></figcaption>
                 </figure>
               ))}
             </div>
