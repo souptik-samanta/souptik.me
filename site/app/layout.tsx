@@ -23,7 +23,12 @@ export const metadata: Metadata = {
     type: 'website',
     images: ['https://cloud-2yhlt75w0-hack-club-bot.vercel.app/0img.png'],
   },
-  twitter: { card: 'summary_large_image', title: 'Souptik Samanta | Maker & Developer', description: desc },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Souptik Samanta | Maker & Developer',
+    description: desc,
+    images: ['https://cloud-2yhlt75w0-hack-club-bot.vercel.app/0img.png'],
+  },
 };
 
 export const viewport: Viewport = { themeColor: '#ece6d6' };

@@ -205,27 +205,61 @@ export interface Event {
   with: string;
   img: { src: string; w: number; h: number; alt: string; caption: string }[];
   link?: { label: string; href: string };
+  schedule?: { time: string; what: string }[];
+  // Events with a slug get their own page at /events/<slug>; the home page shows only the summary and a few photos.
+  slug?: string;
+  summary?: string;
+  previewCount?: number;
 }
+
+// Who ran Haven Kolkata with me. Edit this list to change the names everywhere they appear.
+export const havenCoOrganisers = ['Ritam Das', 'Flux'];
+
+const joinNames = (names: string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
 export const events: Event[] = [
   {
     title: 'Haven Kolkata',
+    slug: 'haven-kolkata',
+    summary:
+      'The first Haven Kolkata, a Hack Club game jam for 13–18 year olds. 46 people learned Godot, GitHub and itch.io in the morning, built a game in the afternoon and voted on the winners at the end.',
+    previewCount: 2,
     kind: 'Hack Club game jam',
     where: 'Kolkata, India',
     date: '15 Nov 2026',
     role: 'Co-organiser, operations & partnerships',
     desc: [
-      'Haven is Hack Club’s series of in-person game jams for 13–18 year olds, run in cities around the world. I co-organised the first Haven Kolkata: one day, one room full of laptops, and a simple brief — build a game and ship it before the day ends. 46 people showed up.',
-      'We opened with a short talk on what Hack Club is, broke for lunch at AD 91 - The Art Cafe, then everyone put their heads down and built. I handled operations and partnerships, which meant the venue, the food and keeping things running while people shipped. The timings slipped a bit around the jam and demos, and we’re fixing that for next time.',
+      'Haven is Hack Club’s series of in-person game jams for 13–18 year olds, run in cities around the world. I co-organised the first Haven Kolkata at AD 91 - The Art Cafe: one day, one room full of laptops, and a simple brief — build a game and ship it before the day ends. 46 people showed up.',
+      'The morning was for learning: after a safety briefing we taught Godot, GitHub and itch.io from scratch, so everyone could build a game and publish it the same day. After a lunch buffet at the cafe, everyone built their own game through the afternoon. We closed with a vote and prizes: a keyboard for first place and mice for second and third.',
+      'I handled operations and partnerships, which meant the venue, the food and keeping the day running. We planned to wrap at 6 pm and ended up running until 7.',
     ],
-    with: 'Ritam and Tushar',
+    with: joinNames(havenCoOrganisers),
+    schedule: [
+      { time: '9–10 am', what: 'Safety briefing' },
+      { time: '10 am–1 pm', what: 'Workshops: Godot, GitHub and itch.io' },
+      { time: '1–2 pm', what: 'Lunch buffet at AD 91 - The Art Cafe' },
+      { time: '2–6 pm', what: 'Everyone builds a game' },
+      { time: '6–7 pm', what: 'Voting and prizes (ran an hour over)' },
+    ],
     img: [
       { src: '/img/haven-post.jpg', w: 1080, h: 1350, alt: 'Haven Kolkata poster: Souptik on the right, below a strip of three photos showing people building games, a group selfie and lunch', caption: 'Haven Kolkata, 15 Nov 2026' },
       { src: '/img/haven-souptik2.jpg', w: 1400, h: 789, alt: 'Souptik in glasses and a blue patterned shirt giving a thumbs up, with two other people, in front of the Haven Kolkata screen', caption: 'With two of the participants' },
+      { src: '/img/haven-lunch-crew.jpg', w: 1400, h: 788, alt: 'Souptik in a blue patterned polo with three others, smiling for a selfie at the cafe', caption: 'Lunch break at AD 91 (I’m on the left)' },
+      { src: '/img/haven-lunch.jpg', w: 1400, h: 788, alt: 'A plate of pizza and nachos on a blue cafe table', caption: 'Lunch buffet at AD 91 - The Art Cafe' },
       { src: '/img/haven-talk.jpg', w: 1400, h: 789, alt: 'The organisers presenting a slide about safety at the front of the room while participants watch', caption: 'The kick-off talk' },
+      { src: '/img/haven-theme.jpg', w: 1400, h: 788, alt: 'A participant at a laptop in front of a big screen reading “The theme is…”', caption: 'The theme reveal' },
+      { src: '/img/haven-workshop.jpg', w: 1400, h: 788, alt: 'A packed room of participants at laptops, facing a screen at the front', caption: 'A full room, laptops out' },
+      { src: '/img/haven-team-slide.jpg', w: 1400, h: 788, alt: 'Two people at the front of the room under a slide reading “Say hi to the team!”', caption: 'Introducing the team' },
       { src: '/img/haven-room.jpg', w: 1400, h: 788, alt: 'A packed room of participants working on laptops under stage lighting', caption: 'Hacking underway' },
+      { src: '/img/haven-team-floor.jpg', w: 1400, h: 788, alt: 'Four participants sitting on the floor with their laptops, building a game together', caption: 'A team building on the floor' },
       { src: '/img/haven-screen.jpg', w: 1400, h: 788, alt: 'A wall screen reading Hacking in Progress', caption: 'Hacking in progress' },
-      { src: '/img/haven-group.jpg', w: 1400, h: 788, alt: 'A group selfie of smiling participants and organisers making peace signs', caption: 'End-of-day group selfie' },
+      { src: '/img/haven-snacks.jpg', w: 1400, h: 788, alt: 'Paper bags full of chips and snacks on the floor', caption: 'Snacks for the afternoon' },
+      { src: '/img/haven-roundup.jpg', w: 1400, h: 788, alt: 'An organiser in a blue jersey talking to a room of seated participants', caption: 'Rounding up the room before voting' },
+      { src: '/img/haven-vote.jpg', w: 1400, h: 788, alt: 'An organiser at a laptop under a screen reading “Submit & vote for your favorite games” with a QR code, a boxed keyboard on the desk', caption: 'Submit and vote, with the prize keyboard on the desk' },
+      { src: '/img/haven-selfie-big.jpg', w: 1400, h: 788, alt: 'A big group selfie of smiling participants and organisers making peace signs and thumbs up', caption: 'End-of-day group selfie' },
+      { src: '/img/haven-selfie.jpg', w: 1400, h: 788, alt: 'Eight participants crowded into a selfie, several giving a thumbs up', caption: 'Some of the crew' },
+      { src: '/img/haven-group.jpg', w: 1400, h: 788, alt: 'A group selfie of smiling participants and organisers making peace signs', caption: 'One more for the road' },
       { src: '/img/haven-venue.jpg', w: 1400, h: 788, alt: 'The AD 91 building lit up with fairy lights at night', caption: 'AD 91 - The Art Cafe, our venue' },
       { src: '/img/haven-souptik.jpg', w: 1195, h: 1200, alt: 'Souptik smiling slightly into the camera, wearing glasses and a blue patterned polo, in front of an orange and blue wall', caption: 'Between sessions at the venue' },
     ],
